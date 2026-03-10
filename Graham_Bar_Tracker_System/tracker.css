@@ -1,0 +1,486 @@
+/* ========================================================================== 
+   Core Variables & Reset (Matches Other Pages)
+   ========================================================================== */
+   :root {
+    --cocoa: #3D2B1F;
+    --graham: #D2B48C;
+    --honey: #E9AD52;
+    --cream: #FFFDF5;
+    --soft-shadow: 0 10px 30px rgba(61, 43, 31, 0.05);
+    --border-color: rgba(210, 180, 140, 0.2);
+    --transition: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: var(--cream);
+    color: var(--cocoa);
+    height: 100vh;
+}
+
+/* ========================================================================== 
+   Layout Structure
+   ========================================================================== */
+.app-container {
+    display: flex;
+    height: 100vh;
+    gap: 1.5rem;
+    padding: 1.5rem;
+}
+
+.sidebar {
+    width: 280px;
+    background: white;
+    border-radius: 24px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--soft-shadow);
+    border: 1px solid var(--border-color);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 3rem;
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    background: var(--graham);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    border-radius: 12px;
+}
+
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+}
+
+.brand-name span { color: var(--graham); font-weight: 400; }
+
+.nav-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 16px;
+    text-decoration: none;
+    color: #8D8178;
+    border-radius: 14px;
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+.nav-item.active {
+    background: var(--cocoa);
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    border-top: 1px solid var(--border-color);
+    padding-top: 1rem;
+}
+
+.logout:hover {
+    background: #FFF0F0;
+    color: #D64545;
+}
+
+.workspace {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 4px;
+}
+
+.header p {
+    font-size: 0.95rem;
+    color: #8D8178;
+}
+
+/* ========================================================================== 
+   Form Card Styling
+   ========================================================================== */
+.form-container {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 2rem;
+}
+
+.graham-form-card {
+    background: white;
+    width: 100%;
+    max-width: 650px;
+    padding: 2.5rem;
+    border-radius: 30px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--soft-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.section-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--cocoa);
+}
+
+/* Flavor Chips */
+.flavor-selector {
+    display: flex;
+    flex-wrap: wrap; /* Allows wrapping on small screens */
+    gap: 12px;
+    justify-content: flex-start;
+}
+
+.flavor-chip {
+    flex: 1 1 120px; /* Flexible width with minimum 120px */
+    max-width: 200px; /* Don't stretch too much on desktop */
+    position: relative;
+}
+
+.flavor-chip input {
+    display: none;
+}
+
+.chip-content {
+    display: block;
+    text-align: center;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: 1.5px solid var(--border-color);
+    background: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #8D8178;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(61, 43, 31, 0.05);
+}
+
+.flavor-chip input:checked + .chip-content {
+    background: var(--graham);
+    color: white;
+    border-color: var(--graham);
+    box-shadow: 0 6px 15px rgba(210, 180, 140, 0.3);
+}
+
+/* Hover ONLY when not checked */
+.flavor-chip input:not(:checked) + .chip-content:hover {
+    background: #fff7ec;
+    border-color: var(--graham);
+    color: var(--cocoa);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(210, 180, 140, 0.25);
+}
+
+/* Checked state (stronger, no hover override) */
+.flavor-chip input:checked + .chip-content {
+    background: var(--graham);
+    color: white;
+    border-color: var(--graham);
+    box-shadow: 0 6px 15px rgba(210, 180, 140, 0.35);
+}
+
+
+
+/* Ingredients */
+.ingredient-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ingredient-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    border-radius: 16px;
+    background: #fdfaf7;
+    border: 1px solid transparent;
+    transition: var(--transition);
+}
+
+.ing-name {
+    flex: 1;
+    margin-left: 12px;
+    font-weight: 500;
+    color: #a3968c;
+    transition: var(--transition);
+}
+
+.custom-check:checked + .ing-name {
+    color: var(--honey);
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(233, 173, 82, 0.1);
+}
+
+.qty-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.qty-input {
+    width: 65px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 6px;
+    text-align: center;
+    outline: none;
+    font-family: 'Quicksand', sans-serif;
+}
+
+.qty-input:disabled {
+    background: #f0f0f0;
+    color: #ccc;
+    border-color: #e2e2e2;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Yield Input */
+.yield-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.yield-input-group input {
+    width: 100%;
+    padding: 16px 16px 16px 50px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+}
+
+.yield-input-group i {
+    position: absolute;
+    left: 18px;
+    color: var(--graham);
+    font-size: 1.2rem;
+}
+
+/* Submit Button */
+.btn-submit {
+    padding: 20px;
+    background: var(--cocoa);
+    color: white;
+    border-radius: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.btn-submit:hover {
+    background: var(--honey);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(233, 173, 82, 0.2);
+}
+
+/* ==================================================================
+   Responsive — Matches Sales & Inventory Pages
+   ================================================================== */
+
+/* Tablets */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 240px;
+        padding: 1.5rem;
+    }
+}
+
+/* Mobile & Small Phones */
+@media (max-width: 768px) {
+
+    .app-container {
+        flex-direction: column;
+        padding: 0.75rem;
+        gap: 1rem;
+    }
+
+    /* Sidebar becomes TOP BAR */
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        gap: 0.5rem;
+        border-radius: 18px;
+    }
+
+    /* BRAND — logo only */
+    .brand {
+        margin-bottom: 0;
+        flex: 0;
+    }
+
+    .brand-name {
+        display: none;
+    }
+
+    /* NAVIGATION ICONS */
+    .nav-list {
+        flex-direction: row;
+        justify-content: space-evenly;
+        align-items: center;
+        flex: 1;
+        gap: 0.25rem;
+    }
+
+    .nav-item {
+        padding: 0.5rem;
+        gap: 0;
+    }
+
+    .nav-item span {
+        display: none;
+    }
+
+    .nav-item i {
+        font-size: clamp(1.1rem, 4vw, 1.3rem);
+    }
+
+    /* Footer logout becomes icon-only */
+    .sidebar-footer {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
+    }
+
+    /* Header stays content-based */
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .graham-form-card {
+        padding: 1.5rem;
+        border-radius: 20px;
+    }
+
+    .flavor-selector {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .flavor-chip {
+        flex: 1 1 100%; /* Full width on mobile */
+        max-width: none;
+    }
+
+    .chip-content {
+        padding: 14px 0;
+        font-size: 0.95rem;
+    }
+    .ingredient-row {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 14px;
+        border-radius: 16px;
+        gap: 8px;
+        background: white;
+        box-shadow: var(--soft-shadow);
+        border: 1px solid var(--border-color);
+    }
+
+    .qty-wrapper {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .qty-input {
+        width: 100%;
+        text-align: left;
+        padding: 8px;
+    }
+
+    .yield-input-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .yield-input-group input {
+        width: 100%;
+        padding: 14px 12px 14px 50px;
+    }
+
+    .yield-input-group i {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 16px;
+        font-size: 0.95rem;
+    }
+
+}
+
+/* Ultra-small phones */
+@media (max-width: 360px) {
+    .brand-logo {
+        width: 34px;
+        height: 34px;
+        font-size: 1.2rem;
+    }
+
+    .nav-item i {
+        font-size: 1.05rem;
+    }
+
+    .chip-content {
+        padding: 12px 0;
+        font-size: 0.9rem;
+    }
+
+}
+
+
+
+
+
